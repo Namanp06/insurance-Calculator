@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Term Insurance Premium Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: 300;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        .input-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .results-section {
+            background: #f1f8ff;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.2);
+        }
+        
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        
+        .premium-amount {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #27ae60;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .breakdown-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .breakdown-table th,
+        .breakdown-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .breakdown-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .breakdown-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .risk-indicator {
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .risk-low {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .risk-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .risk-high {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .info-box {
+            background: #e8f4fd;
+            border: 1px solid #bee5eb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .info-box h4 {
+            margin-top: 0;
+            color: #0c5460;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .premium-amount {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Term Insurance Premium Calculator</h1>
+            <p>Dynamic Excel-Style Insurance Premium Model</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="input-section">
+                <h2 class="section-title">Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="age">Age (years)</label>
+                    <input type="number" id="age" min="18" max="80" value="30">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="income">Annual Income (₹)</label>
+                    <input type="number" id="income" min="0" value="800000" step="50000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="savings">Annual Savings (₹)</label>
+                    <input type="number" id="savings" min="0" value="120000" step="10000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cover">Life Cover Required (₹)</label>
+                    <input type="number" id="cover" min="100000" value="5000000" step="100000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Lifestyle Factors</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="smoking">
+                            <label for="smoking">Smoking</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="drinking">
+                            <label for="drinking">Regular Drinking</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <h2 class="section-title">Premium Calculation</h2>
+                
+                <div class="result-card">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div class="premium-amount" id="premiumAmount">₹ 1,245</div>
+                        <strong>Annual Premium</strong>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <div style="font-size: 1.8em; font-weight: bold; color: #2980b9;" id="monthlyAmount">₹ 104</div>
+                        <strong>Monthly Installment</strong>
+                        <div style="font-size: 0.9em; color: #7f8c8d; margin-top: 5px;">
+                            (Annual premium ÷ 12)
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <div id="riskCategory" class="risk-indicator risk-low">Low Risk</div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>Premium Breakdown</h4>
+                    <table class="breakdown-table">
+                        <tr>
+                            <th>Component</th>
+                            <th>Factor</th>
+                            <th>Impact</th>
+                        </tr>
+                        <tbody id="breakdownTable">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="info-box">
+                    <h4>💡 Calculation Methodology</h4>
+                    <p><strong>Base Rate:</strong> ₹0.25 per ₹1000 of cover (realistic industry rate)</p>
+                    <p><strong>Age Factor:</strong> Gradual increase with age</p>
+                    <p><strong>Gender:</strong> Males typically 15% higher premium</p>
+                    <p><strong>Lifestyle:</strong> Smoking +80%, Drinking +15%</p>
+                    <p><strong>Income Ratio:</strong> Minimal impact for reasonable ratios</p>
+                    <p><strong>Monthly:</strong> Annual premium divided by 12</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base premium calculation parameters (more realistic rates)
+        const BASE_RATE_PER_1000 = 0.25; // Much lower base rate
+        const GENDER_MULTIPLIERS = { male: 1.15, female: 1.0 };
+        const LIFESTYLE_MULTIPLIERS = { smoking: 1.8, drinking: 1.15 };
+        
+        // Age-based risk factors (more realistic)
+        function getAgeFactor(age) {
+            if (age <= 25) return 0.7;
+            if (age <= 30) return 1.0;
+            if (age <= 35) return 1.2;
+            if (age <= 40) return 1.4;
+            if (age <= 45) return 1.7;
+            if (age <= 50) return 2.1;
+            if (age <= 55) return 2.6;
+            if (age <= 60) return 3.2;
+            if (age <= 65) return 4.0;
+            return 5.5;
+        }
+        
+        // Income adequacy factor (less punitive)
+        function getIncomeAdequacyFactor(cover, income) {
+            const ratio = cover / income;
+            if (ratio <= 10) return 1.0;
+            if (ratio <= 15) return 1.05;
+            if (ratio <= 20) return 1.1;
+            if (ratio <= 25) return 1.2;
+            return 1.3;
+        }
+        
+        // Savings adequacy factor (minimal impact)
+        function getSavingsAdequacyFactor(cover, savings) {
+            if (savings === 0) return 1.02;
+            const savingsRatio = savings / cover;
+            if (savingsRatio >= 0.2) return 0.98;
+            if (savingsRatio >= 0.1) return 0.99;
+            return 1.0;
+        }
+        
+        function calculatePremium() {
+            const age = parseInt(document.getElementById('age').value) || 30;
+            const gender = document.getElementById('gender').value;
+            const income = parseInt(document.getElementById('income').value) || 800000;
+            const savings = parseInt(document.getElementById('savings').value) || 120000;
+            const cover = parseInt(document.getElementById('cover').value) || 5000000;
+            const smoking = document.getElementById('smoking').checked;
+            const drinking = document.getElementById('drinking').checked;
+            
+            // Base premium calculation
+            const basePremium = (cover / 1000) * BASE_RATE_PER_1000;
+            
+            // Apply factors
+            const ageFactor = getAgeFactor(age);
+            const genderFactor = GENDER_MULTIPLIERS[gender];
+            const incomeAdequacyFactor = getIncomeAdequacyFactor(cover, income);
+            const savingsAdequacyFactor = getSavingsAdequacyFactor(cover, savings);
+            
+            let lifestyleFactor = 1.0;
+            if (smoking) lifestyleFactor *= LIFESTYLE_MULTIPLIERS.smoking;
+            if (drinking) lifestyleFactor *= LIFESTYLE_MULTIPLIERS.drinking;
+            
+            // Final premium calculation
+            const finalPremium = basePremium * ageFactor * genderFactor * incomeAdequacyFactor * savingsAdequacyFactor * lifestyleFactor;
+            
+            // Update display
+            document.getElementById('premiumAmount').textContent = `₹ ${Math.round(finalPremium).toLocaleString('en-IN')}`;
+            
+            // Calculate and display monthly installment
+            const monthlyPremium = finalPremium / 12;
+            document.getElementById('monthlyAmount').textContent = `₹ ${Math.round(monthlyPremium).toLocaleString('en-IN')}`;
+            
+            // Risk category
+            let riskCategory = 'Low Risk';
+            let riskClass = 'risk-low';
+            const totalMultiplier = ageFactor * genderFactor * incomeAdequacyFactor * savingsAdequacyFactor * lifestyleFactor;
+            
+            if (totalMultiplier > 5) {
+                riskCategory = 'High Risk';
+                riskClass = 'risk-high';
+            } else if (totalMultiplier > 2.5) {
+                riskCategory = 'Medium Risk';
+                riskClass = 'risk-medium';
+            }
+            
+            const riskElement = document.getElementById('riskCategory');
+            riskElement.textContent = riskCategory;
+            riskElement.className = `risk-indicator ${riskClass}`;
+            
+            // Update breakdown table
+            updateBreakdownTable({
+                basePremium,
+                ageFactor,
+                genderFactor,
+                incomeAdequacyFactor,
+                savingsAdequacyFactor,
+                lifestyleFactor,
+                smoking,
+                drinking,
+                finalPremium
+            });
+        }
+        
+        function updateBreakdownTable(factors) {
+            const tableBody = document.getElementById('breakdownTable');
+            tableBody.innerHTML = '';
+            
+            const rows = [
+                ['Base Premium', `₹${Math.round(factors.basePremium).toLocaleString('en-IN')}`, 'Base calculation'],
+                ['Age Factor', `×${factors.ageFactor.toFixed(2)}`, factors.ageFactor > 1 ? 'Increases premium' : 'Reduces premium'],
+                ['Gender Factor', `×${factors.genderFactor.toFixed(2)}`, factors.genderFactor > 1 ? 'Male surcharge' : 'Female discount'],
+                ['Income Adequacy', `×${factors.incomeAdequacyFactor.toFixed(2)}`, factors.incomeAdequacyFactor > 1 ? 'High cover ratio' : 'Adequate ratio'],
+                ['Savings Factor', `×${factors.savingsAdequacyFactor.toFixed(2)}`, factors.savingsAdequacyFactor < 1 ? 'Good savings' : 'Low savings'],
+                ['Lifestyle Factor', `×${factors.lifestyleFactor.toFixed(2)}`, getLifestyleDescription(factors.smoking, factors.drinking)]
+            ];
+            
+            rows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td>`;
+                tableBody.appendChild(tr);
+            });
+        }
+        
+        function getLifestyleDescription(smoking, drinking) {
+            if (smoking && drinking) return 'Smoking + Drinking';
+            if (smoking) return 'Smoking surcharge';
+            if (drinking) return 'Drinking surcharge';
+            return 'No lifestyle risk';
+        }
+        
+        // Event listeners
+        document.getElementById('age').addEventListener('input', calculatePremium);
+        document.getElementById('gender').addEventListener('change', calculatePremium);
+        document.getElementById('income').addEventListener('input', calculatePremium);
+        document.getElementById('savings').addEventListener('input', calculatePremium);
+        document.getElementById('cover').addEventListener('input', calculatePremium);
+        document.getElementById('smoking').addEventListener('change', calculatePremium);
+        document.getElementById('drinking').addEventListener('change', calculatePremium);
+        
+        // Initial calculation
+        calculatePremium();
+    </script>
+</body>
+</html>
